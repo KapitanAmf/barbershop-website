@@ -156,6 +156,9 @@ footer span{color:var(--gold)}
     <option>Hair & Beard</option>
    </select>
    <input id="date" type="date" required>
+   <select id="time" required>
+  <option value="">Uhrzeit auswählen</option>
+</select>
    <textarea id="note" rows="3" placeholder="Nachricht (optional)"></textarea>
    <button type="submit">TERMINANFRAGE SENDEN</button>
   </form>
@@ -173,6 +176,15 @@ footer span{color:var(--gold)}
 </footer>
 
 <script>
+ const timeSelect = document.getElementById('time');
+
+for (let h = 9; h < 20; h++) {
+  for (let m of [0, 30]) {
+    const t = String(h).padStart(2, '0') + ':' +
+              String(m).padStart(2, '0');
+    timeSelect.add(new Option(t, t));
+  }
+}
 document.getElementById('bookingForm')
 .addEventListener('submit', async function(e) {
   e.preventDefault();
@@ -184,6 +196,7 @@ document.getElementById('bookingForm')
     phone: document.getElementById('phone').value,
     service: document.getElementById('service').value,
     date: document.getElementById('date').value,
+   time: document.getElementById('time').value,
     note: document.getElementById('note').value
   };
 
